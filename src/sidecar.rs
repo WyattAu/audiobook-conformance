@@ -657,14 +657,15 @@ fn read_direction(book: &Path, findings: &mut Vec<SidecarFinding>) {
 
 /// Truncate for a report line.
 fn truncate(s: &str, max: usize) -> String {
-    if s.len() <= max {
-        return s.to_string();
+    // text-kit delegate: char-counted budget (was byte-counted with a
+    // boundary walk). ASCII output is byte-identical; multibyte content
+    // keeps whole characters instead of losing tail bytes.
+    let cut = text_kit::truncate_chars(s, max);
+    let mut out = cut.to_string();
+    if cut.len() < s.len() {
+        out.push('\u{2026}');
     }
-    let mut end = max;
-    while end > 0 && !s.is_char_boundary(end) {
-        end -= 1;
-    }
-    format!("{}\u{2026}", &s[..end])
+    out
 }
 
 /// Where a sidecar check writes its scratch files.
@@ -883,6 +884,6 @@ mod tests {
         assert_eq!(truncate("abc", 10), "abc");
         let t = truncate(&"\u{e9}".repeat(40), 5);
         assert!(t.ends_with('\u{2026}'));
-        assert!(t.len() <= 5 + '\u{2026}'.len_utf8() + 2);
+        assert!(t.chars().count() <= 5 + 1);
     }
 }

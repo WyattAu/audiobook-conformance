@@ -12,14 +12,16 @@ dependencies = [
  "mp4-core",
  "symphonia",
  "symphonia-metadata",
+ "text-kit",
 ]
 
 [[package]]
 name = "audiobook-core"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "id3-core",
  "mp4-core",
+ "text-kit",
 ]
 
 [[package]]
@@ -59,7 +61,7 @@ dependencies = [
 
 [[package]]
 name = "id3-core"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "thiserror",
 ]
@@ -78,7 +80,7 @@ checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
 
 [[package]]
 name = "mp4-core"
-version = "0.3.1"
+version = "0.3.2"
 dependencies = [
  "thiserror",
 ]
@@ -215,6 +217,10 @@ dependencies = [
  "quote",
  "unicode-ident",
 ]
+
+[[package]]
+name = "text-kit"
+version = "0.1.0"
 
 [[package]]
 name = "thiserror"
