@@ -56,7 +56,7 @@ jobs:
   standards:
     uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@main
     with:
-      estate-siblings: "mp4-core id3-core audiobook-core cuesheet-core audiobook-shelf"
+      estate-siblings: "mp4-core id3-core audiobook-core cuesheet-core audiobook-shelf text-kit"
       # Tier c: informational coverage. This crate IS the test oracle — its
       # substance is driving ffmpeg and asserting divergences, which the
       # quality job does for real. The rust-kit line gate grades a harness
