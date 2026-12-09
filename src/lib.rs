@@ -1085,12 +1085,11 @@ impl fmt::Display for Error {
 impl std::error::Error for Error {}
 
 fn truncate(s: &str, max: usize) -> String {
-    // text-kit delegate: char-counted budget (was byte-counted with a
-    // boundary walk). ASCII output is byte-identical; multibyte content
-    // keeps whole characters instead of losing tail bytes.
-    let cut = text_kit::truncate_chars(s, max);
-    let mut out = cut.to_string();
-    if cut.len() < s.len() {
+    // text-kit delegate, byte-budgeted like the original boundary walk:
+    // content is at most `max` bytes (whole chars only), the ellipsis
+    // rides on top, appended only when content was dropped.
+    let mut out = text_kit::truncate_bytes(s, max, "");
+    if out.len() < s.len() {
         out.push('…');
     }
     out
@@ -1541,7 +1540,7 @@ mod tests {
         // the result must stay within the char budget plus the ellipsis.
         let s = "é".repeat(50);
         let t = truncate(&s, 5);
-        assert!(t.chars().count() <= 5 + 1);
+        assert!(t.len() <= 5 + '…'.len_utf8());
         assert!(t.ends_with('…'));
     }
 }

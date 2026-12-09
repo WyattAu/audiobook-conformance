@@ -657,12 +657,11 @@ fn read_direction(book: &Path, findings: &mut Vec<SidecarFinding>) {
 
 /// Truncate for a report line.
 fn truncate(s: &str, max: usize) -> String {
-    // text-kit delegate: char-counted budget (was byte-counted with a
-    // boundary walk). ASCII output is byte-identical; multibyte content
-    // keeps whole characters instead of losing tail bytes.
-    let cut = text_kit::truncate_chars(s, max);
-    let mut out = cut.to_string();
-    if cut.len() < s.len() {
+    // text-kit delegate, byte-budgeted like the original boundary walk:
+    // content is at most `max` bytes (whole chars only), the ellipsis
+    // rides on top, appended only when content was dropped.
+    let mut out = text_kit::truncate_bytes(s, max, "");
+    if out.len() < s.len() {
         out.push('\u{2026}');
     }
     out
@@ -884,6 +883,6 @@ mod tests {
         assert_eq!(truncate("abc", 10), "abc");
         let t = truncate(&"\u{e9}".repeat(40), 5);
         assert!(t.ends_with('\u{2026}'));
-        assert!(t.chars().count() <= 5 + 1);
+        assert!(t.len() <= 5 + '\u{2026}'.len_utf8());
     }
 }
