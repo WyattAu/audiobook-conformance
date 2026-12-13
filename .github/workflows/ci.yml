@@ -16,6 +16,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -54,7 +57,7 @@ jobs:
         run: cargo run -- --root /tmp/audiobook-corpus
 
   standards:
-    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@main
+    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@kit-v1
     with:
       estate-siblings: "mp4-core id3-core audiobook-core cuesheet-core audiobook-shelf text-kit"
       # Tier c: informational coverage. This crate IS the test oracle — its
