@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: 11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: check out the estate siblings the manifest path-depends on
         run: |
@@ -32,10 +32,10 @@ jobs:
             git clone --depth 1 "https://github.com/WyattAu/$sibling" "$GITHUB_WORKSPACE/../$sibling"
           done
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable 2026-12-20
         with:
           components: clippy, rustfmt
-      - uses: Swatinem/rust-cache@v2
+      - uses: d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
 
       - name: ffmpeg — the corpus is generated with it
         run: |
